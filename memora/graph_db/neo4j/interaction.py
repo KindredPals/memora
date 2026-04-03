@@ -717,9 +717,9 @@ class Neo4jInteraction(BaseGraphDB):
 
                 WITH interaction, messages, collect(mem{
                                                         .*,
-                                                        memory: apoc.text.replace(
-                                                            apoc.text.replace(mem.memory, '(?i)user_[a-z0-9\\-]+(?:\\'s)?', user.user_name),
-                                                            '(?i)agent_[a-z0-9\\-]+(?:\\'s)?',  agent.agent_label
+                                                        memory: replace(
+                                                            replace(mem.memory, 'user_' + mem.user_id, user.user_name),
+                                                            'agent_' + mem.agent_id, agent.agent_label
                                                         ),
                                                         message_sources: msg_sources
                                                         }) as memories
@@ -884,9 +884,9 @@ class Neo4jInteraction(BaseGraphDB):
 
                 WITH interaction, messages, collect(mem{
                                                         .*,
-                                                        memory: apoc.text.replace(
-                                                            apoc.text.replace(mem.memory, '(?i)user_[a-z0-9\\-]+(?:\\'s)?', user.user_name),
-                                                            '(?i)agent_[a-z0-9\\-]+(?:\\'s)?',  agent.agent_label
+                                                        memory: replace(
+                                                            replace(mem.memory, 'user_' + mem.user_id, user.user_name),
+                                                            'agent_' + mem.agent_id, agent.agent_label
                                                         ),
                                                         message_sources: msg_sources
                                                         }) as memories
